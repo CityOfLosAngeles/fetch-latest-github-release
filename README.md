@@ -105,8 +105,10 @@ This will:
 - The output file is `dist/index.cjs` (CommonJS format).
 - You do **not** need to ship `node_modules` with your action; everything is
   bundled.
-- If you change the source code, always re-run `npm run build` before committing
-  or releasing.
+- After changing the source, runtime dependencies, or bundler, run `npm ci` and
+  `npm run build`. Commit any resulting changes under `dist/` alongside the
+  source or npm manifest changes: GitHub Actions runs the committed bundle
+  without installing dependencies.
 
 ## Example package.json scripts
 
